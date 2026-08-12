@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Aplikasi Saya</title>
+</head>
+<body>
+    <h2>Aplikasi Terhubung ke Google Script</h2>
+    <button onclick="ambilData()">Ambil Data dari Script</button>
+    <p id="output">Menunggu data...</p>
+
+    <script>
+        function ambilData() {
+            // URL Google Apps Script Anda disembunyikan di sini
+            const urlGAS = "https://script.google.com/macros/s/AKfycbzJGQjFNEUQwrANj_xJAuLSKGtUhDeXp6JVSd-43UJejsL8YYv0BuV6RXkn46fzO-JQRw/exec";
+
+            fetch(urlGAS)
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById("output").innerText = data;
+                })
+                .catch(error => {
+                    console.error('Terjadi kesalahan:', error);
+                });
+        }
+    </script>
+</body>
+</html>
